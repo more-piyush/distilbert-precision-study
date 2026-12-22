@@ -1,7 +1,7 @@
 #!/bin/bash
 # One-time setup. Run in a CPU-only Jupyter session (partition 'interactive'), from the code folder:
 #   bash hpc/setup.sh
-# Creates /scratch/$USER/dl-p3/venv, then downloads and tokenizes IMDb and saves DistilBERT.
+# Creates /scratch/$USER/dl-p3/venv, then downloads and tokenizes IMDb (both splits) and saves DistilBERT.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 WORK=${WORK:-/scratch/$USER/dl-p3}
@@ -16,4 +16,5 @@ if ! "$WORK/venv/bin/python" -c "import torch, transformers, datasets, scipy, ma
 fi
 "$WORK/venv/bin/python" tests/test_precision.py
 [ -f data/imdb/info.json ] || "$WORK/venv/bin/python" prepare_data.py
+[ -f data/tutorial/info.json ] || "$WORK/venv/bin/python" prepare_tutorial_data.py
 echo "setup done"
