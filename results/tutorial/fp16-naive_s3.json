@@ -1,0 +1,66 @@
+{
+ "mode": "fp16-naive",
+ "fabric": "16-true",
+ "seed": 3,
+ "lr": 5e-05,
+ "epochs": 3,
+ "batch_size": 12,
+ "n_train": 35000,
+ "train_acc": [
+  0.4875
+ ],
+ "val_acc": [
+  0.5083999633789062
+ ],
+ "val_acc_tutorial": [
+  0.5080128312110901
+ ],
+ "test_acc_epoch": [
+  0.5005999803543091
+ ],
+ "log": [
+  {
+   "step": 100,
+   "loss": NaN
+  }
+ ],
+ "unchanged": [],
+ "status": "diverged",
+ "steps": 100,
+ "test_acc": 0.5006,
+ "test_acc_tutorial": 0.5008003201280512,
+ "train_min": 0.0449885153500001,
+ "ms_per_step": 26.993109210000057,
+ "peak_alloc_gb": 2.888583168,
+ "peak_reserved_gb": 3.149922304,
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "torch": "2.14.1+cu126",
+ "transformers": "5.25.1",
+ "python": "3.12.16",
+ "data": {
+  "source": "https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz",
+  "max_len": 512,
+  "train": {
+   "n": 35000,
+   "padded_to": 512,
+   "truncated": 5082,
+   "positive": 0.5013714285714286,
+   "md5_texts": "ffb69b1d714033a9e9aad891144f113d"
+  },
+  "val": {
+   "n": 5000,
+   "padded_to": 512,
+   "truncated": 709,
+   "positive": 0.4916,
+   "md5_texts": "4b91cad2e9ffe013b40db0e61c3572c6"
+  },
+  "test": {
+   "n": 10000,
+   "padded_to": 512,
+   "truncated": 1461,
+   "positive": 0.4994,
+   "md5_texts": "fd32c2a1a9869a985f46cd42947dbdd1"
+  }
+ },
+ "wall_s": 12.160684823989868
+}

@@ -36,6 +36,24 @@ float32. With each mode's learning rate chosen on validation data, the +0.96 gai
 
 ![Learning-rate sweep](figures/fig2_learning_rate.png)
 
+## Replication in the tutorial's own setting
+51 more runs (`results/tutorial`) repeat the article's code end to end: its exact IMDb split (35,000 / 5,000 /
+10,000 reviews, 512 tokens), batch 12, 3 epochs, eager attention and its seed 123, plus seeds 0-3.
+
+| Mode (5 seeds) | Article, seed 123 | Ours, seed 123 | Ours, mean | Minus float32 (95% CI) |
+|---|---|---|---|---|
+| `fp32` | 89.92 | 90.94 | 91.94 | |
+| `fp16-mixed` | 92.15 | 92.27 | 91.79 | -0.15 [-1.18, +0.88] |
+| `bf16-mixed` | 92.61 | 92.57 | 92.15 | +0.21 [-0.79, +1.20] |
+| `bf16-naive` | 92.69 | 92.52 | 92.79 | +0.85 [+0.19, +1.52] |
+| `fp16-naive` | 50.08 | 50.08 (diverged) | 50.08 | |
+
+Seed 123 reproduces the article's 16-bit numbers to within 0.2 points and is float32's weakest seed; over five
+seeds the mixed-precision gain disappears. `float64` and TF32 runs, pure bfloat16 with both fixes, and per-epoch
+accuracy are in `figures/table_tutorial*.csv`. `python tutorial_analysis.py` regenerates them.
+
+![Tutorial replication](figures/fig5_tutorial.png)
+
 `python figures.py` regenerates all figures and tables from the saved results, without a GPU.
 `python rounding_check.py` reproduces the rounding and float16 Adam checks (run `prepare_data.py` first).
 
@@ -61,9 +79,10 @@ float32: 88.8% accuracy, 75.9 ms per step, 2.59 GB. Speedup is per training step
    ```bash
    mkdir -p /scratch/$USER/dl-p3/code && cd /scratch/$USER/dl-p3/code
    python3 -m zipfile -e ~/p3_code.zip .
-   bash hpc/setup.sh          # environment, IMDb, DistilBERT
+   bash hpc/setup.sh          # environment, both IMDb splits, DistilBERT
    bash hpc/submit_pilot.sh   # 15 runs in three A100 jobs
    bash hpc/submit_full.sh    # 180 runs in nine A100 jobs, about 40 minutes
+   bash hpc/submit_tutorial.sh  # 51 runs in the tutorial's setting, 18 A100 jobs, 6.7 GPU-hours
    squeue -u $USER
    ```
 3. When the jobs finish: `/scratch/$USER/dl-p3/venv/bin/python analyze.py results/pilot`, and
@@ -88,10 +107,12 @@ Quick check without IMDb: `python prepare_data.py --synthetic --max-len 64 --out
 |---|---|
 | `precision.py` | precision modes, stochastic rounding, Adam with configurable weight storage |
 | `train.py`, `prepare_data.py` | training and evaluation; data download, splits and tokenization |
+| `tutorial.py`, `prepare_tutorial_data.py` | the tutorial's training loop and its exact data split |
+| `tutorial_analysis.py` | figures and tables for the tutorial replication |
 | `figures.py`, `analyze.py`, `rounding_check.py` | report figures and statistics; quick summary; mechanism check |
 | `tests/` | correctness tests |
 | `hpc/` | Slurm setup and job scripts |
-| `results/pilot`, `results/full` | one JSON (settings, metrics, training log) and one NPZ (per-review correctness) per run |
+| `results/pilot`, `results/full`, `results/tutorial` | one JSON (settings, metrics, training log) and one NPZ (per-review correctness) per run |
 | `figures/` | figures and tables used in the report |
 
 ## Acknowledgments
