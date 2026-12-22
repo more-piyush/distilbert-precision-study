@@ -1,0 +1,54 @@
+{
+ "mode": "bf16-mixed",
+ "seed": 1,
+ "lr": 5e-05,
+ "n_train": 1000,
+ "epochs": 2,
+ "batch_size": 16,
+ "n_test": 10000,
+ "status": "ok",
+ "test_acc": 0.8531999588012695,
+ "test_acc_eval_fp32": 0.8529999852180481,
+ "val_acc": [
+  0.7436000108718872,
+  0.8571999669075012
+ ],
+ "ms_per_step": 20.815345013888574,
+ "peak_gb": 2.20652288,
+ "steps": 124,
+ "logged_steps_skipped_by_scaler": 0,
+ "log": [
+  {
+   "step": 25,
+   "loss": 0.582706868648529,
+   "unchanged": 0.0005616270481924107
+  },
+  {
+   "step": 50,
+   "loss": 0.42131859064102173,
+   "unchanged": 0.000263106861367754
+  },
+  {
+   "step": 75,
+   "loss": 0.38490161299705505,
+   "unchanged": 0.0002218724850335216
+  },
+  {
+   "step": 100,
+   "loss": 0.23997533321380615,
+   "unchanged": 0.00019710402950767221
+  }
+ ],
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "torch": "2.14.1+cu126",
+ "transformers": "5.25.1",
+ "python": "3.12.16",
+ "data": {
+  "synthetic": false,
+  "max_len": 256,
+  "val": 2500,
+  "train": 22281,
+  "test": 24801
+ },
+ "wall_s": 19.34162998199463
+}
